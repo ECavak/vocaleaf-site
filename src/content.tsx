@@ -2,32 +2,30 @@ import type { ReactNode } from 'react'
 
 export type Lang = 'en' | 'tr'
 
-export const APP_STORE_URL = '#app-store-link-coming-soon' // TODO: replace with the real App Store URL
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6822870629'
 export const EMAIL = 'vocaleaf.app@gmail.com'
 export const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 const REFUND = 'https://reportaproblem.apple.com'
 
 type Section = { h: string; body: ReactNode }
-type Page = { title: string; intro?: string; sections: Section[] }
+export type Page = { title: string; intro?: string; sections: Section[] }
 
 const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 const refund = <a href={REFUND}>reportaproblem.apple.com</a>
 
 export const ui = {
   en: {
-    tagline: 'Learn a word a day from your Lock Screen.',
-    home: 'Home', privacy: 'Privacy Policy', support: 'Support', terms: 'Terms',
-    appStore: 'Download on the App Store (coming soon)',
-    switchTo: 'Türkçe', switchLabel: 'Switch language to Turkish',
-    footer: 'Vocaleaf',
+    title: 'Vocaleaf: words on your Lock Screen',
+    home: 'Vocaleaf home', nav: 'Main', privacy: 'Privacy Policy', support: 'Support', terms: 'Terms',
+    appStore: 'Download on the App Store', get: 'Download',
+    language: 'Language',
     htmlLang: 'en',
   },
   tr: {
-    tagline: 'Kilit ekranından günde bir kelime öğren.',
-    home: 'Ana sayfa', privacy: 'Gizlilik Politikası', support: 'Destek', terms: 'Koşullar',
-    appStore: "App Store'dan indir (yakında)",
-    switchTo: 'English', switchLabel: 'Dili İngilizce yap',
-    footer: 'Vocaleaf',
+    title: 'Vocaleaf: kelimeler kilit ekranında',
+    home: 'Vocaleaf ana sayfa', nav: 'Ana menü', privacy: 'Gizlilik Politikası', support: 'Destek', terms: 'Koşullar',
+    appStore: 'App Store’dan indirin', get: 'İndir',
+    language: 'Dil',
     htmlLang: 'tr',
   },
 }
@@ -103,10 +101,10 @@ export const pages: Record<Lang, { privacy: Page; support: Page; terms: Page }> 
       intro: 'Yardıma mı ihtiyacınız var? Bize e-posta gönderin, dönüş yapalım.',
       sections: [
         { h: 'İletişim', body: <p>{mail}</p> },
-        { h: 'Satın alımları nasıl geri yüklerim?', body: <p>Uygulamada Ayarlar\'ı açın ve Geri Yükle\'ye dokunun.</p> },
-        { h: 'Aboneliği nasıl iptal ederim?', body: <p>iPhone\'da Ayarlar › Apple Hesabı › Abonelikler\'i açın, Vocaleaf\'i seçin ve iptal edin.</p> },
+        { h: 'Satın alımları nasıl geri yüklerim?', body: <p>Uygulamada Ayarlar'ı açın ve Geri Yükle'ye dokunun.</p> },
+        { h: 'Aboneliği nasıl iptal ederim?', body: <p>iPhone'da Ayarlar › Apple Hesabı › Abonelikler'i açın, Vocaleaf'i seçin ve iptal edin.</p> },
         { h: 'Ücretsiz deneme nasıl işler?', body: <p>Yıllık plan 3 günlük ücretsiz deneme içerir. Ücretlendirilmemek için denemenin bitmesinden en az 24 saat önce iptal edin.</p> },
-        { h: 'Kilit ekranı widget\'ını nasıl eklerim?', body: <ol><li>Kilit ekranına dokunup basılı tutun, ardından Özelleştir\'e dokunun.</li><li>Kilit Ekranı\'nı seçin ve widget alanına dokunun.</li><li>Vocaleaf\'i seçin ve bir widget belirleyin.</li></ol> },
+        { h: 'Kilit ekranı widget\'ını nasıl eklerim?', body: <ol><li>Kilit ekranına dokunup basılı tutun, ardından Özelleştir'e dokunun.</li><li>Kilit Ekranı'nı seçin ve widget alanına dokunun.</li><li>Vocaleaf'i seçin ve bir widget belirleyin.</li></ol> },
         { h: 'Kelime hatasını nasıl bildiririm?', body: <p>Kelimeyi uygulamada açın ve "Sorun bildir"i kullanın. Not ekleyebilirsiniz. iCloud kullanılamıyorsa bildirimi e-posta ile gönderebilirsiniz.</p> },
         { h: 'İadeler', body: <p>İadeleri Apple yönetir: {refund}.</p> },
       ],
